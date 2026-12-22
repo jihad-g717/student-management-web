@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Management System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container">
+    <h1>Student Management System</h1>
+    <nav>
+      <a href="#students">Students</a>
+      <a href="#add" class="btn">Add student</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="stats" aria-label="Summary">
+    <div><strong>3</strong><span>Students</span></div>
+    <div><strong>3.40</strong><span>Average CGPA</span></div>
+    <div><strong>3</strong><span>Departments</span></div>
+  </section>
+
+  <section id="students">
+    <div class="toolbar">
+      <form class="search" action="#students" method="get">
+        <input type="search" name="q" placeholder="Search by name, ID or email" aria-label="Search students">
+        <select name="dept" aria-label="Filter by department">
+          <option value="">All departments</option>
+          <option>CSE</option>
+          <option>EEE</option>
+          <option>BBA</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">List of students</caption>
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Semester</th>
+            <th>CGPA</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>241-001</td>
+            <td>Rahim Uddin</td>
+            <td>CSE</td>
+            <td>5</td>
+            <td class="good">3.62</td>
+            <td>rahim@example.com</td>
+            <td><a href="#add">Edit</a> <a href="#delete" class="danger">Delete</a></td>
+          </tr>
+          <tr>
+            <td>241-002</td>
+            <td>Nusrat Jahan</td>
+            <td>EEE</td>
+            <td>3</td>
+            <td class="good">3.85</td>
+            <td>nusrat@example.com</td>
+            <td><a href="#add">Edit</a> <a href="#delete" class="danger">Delete</a></td>
+          </tr>
+          <tr>
+            <td>241-003</td>
+            <td>Tanvir Ahmed</td>
+            <td>BBA</td>
+            <td>7</td>
+            <td class="low">2.74</td>
+            <td>tanvir@example.com</td>
+            <td><a href="#add">Edit</a> <a href="#delete" class="danger">Delete</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Add / Edit student form (opens as a popup using CSS :target) -->
+<div id="add" class="modal">
+  <div class="modal-box">
+    <h2>Add student</h2>
+    <form action="#students" method="post">
+      <label>Student ID
+        <input type="text" name="id" required>
+      </label>
+      <label>Full name
+        <input type="text" name="name" required>
+      </label>
+      <div class="two">
+        <label>Department
+          <select name="dept">
+            <option>CSE</option>
+            <option>EEE</option>
+            <option>BBA</option>
+            <option>English</option>
+            <option>Civil</option>
+          </select>
+        </label>
+        <label>Semester
+          <select name="semester">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </label>
+      </div>
+      <div class="two">
+        <label>CGPA (0–4)
+          <input type="number" name="cgpa" min="0" max="4" step="0.01" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+      </div>
+      <div class="actions">
+        <a href="#students" class="btn ghost">Cancel</a>
+        <button type="submit">Save student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete confirmation popup -->
+<div id="delete" class="modal">
+  <div class="modal-box">
+    <h2>Delete student?</h2>
+    <p>This student will be removed from the list.</p>
+    <div class="actions">
+      <a href="#students" class="btn ghost">Keep student</a>
+      <a href="#students" class="btn danger-btn">Delete student</a>
+    </div>
+  </div>
+</div>
+
+<footer class="container">
+  <p>Student Management System · University project</p>
+</footer>
+
+</body>
+</html>
